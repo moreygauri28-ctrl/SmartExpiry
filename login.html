@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartExpiry | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3f7f6;
+        }
+
+        .login-box {
+            background: white;
+            width: 380px;
+            max-width: 92%;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #0f5c52;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #0f5c52;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #0f5c52;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #09473f;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+        }
+
+        .switch-text span {
+            color: #0f5c52;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>SmartExpiry</h1>
+        <p class="subtitle">Manage your products smartly</p>
+
+        <form id="loginForm">
+
+            <h2>Welcome Back</h2>
+
+            <label>Email</label>
+            <input type="email" id="loginEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+
+            <button type="submit">Login</button>
+
+            <p class="switch-text">
+                Don't have an account?
+                <span id="showSignup">Create Account</span>
+            </p>
+
+        </form>
+
+        <form id="signupForm" style="display:none;">
+
+            <h2>Create Account</h2>
+
+            <label>Email</label>
+            <input type="email" id="signupEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="signupPassword"
+                   minlength="6" required>
+
+            <button type="submit">Register</button>
+
+            <p class="switch-text">
+                Already have an account?
+                <span id="showLogin">Login</span>
+            </p>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartExpiry | Smart Product Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                S
+            </div>
+
+            <div>
+
+                <h2>SmartExpiry</h2>
+
+                <span>
+                    Smart Product Tracker
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <nav>
+
+            <button
+                class="nav-link active"
+                data-filter="all"
+            >
+
+                <span>⌂</span>
+
+                Dashboard
+
+            </button>
+
+
+
+            <button
+                class="nav-link"
+                data-filter="all"
+            >
+
+                <span>▣</span>
+
+                My Products
+
+            </button>
+
+
+
+            <button
+                class="nav-link"
+                data-filter="expiring"
+            >
+
+                <span>⚠</span>
+
+                Expiring Soon
+
+            </button>
+
+
+
+            <button
+                class="nav-link"
+                data-filter="safe"
+            >
+
+                <span>◔</span>
+
+                Safe Products
+
+            </button>
+
+
+
+            <button
+                class="nav-link"
+                data-filter="expired"
+            >
+
+                <span>!</span>
+
+                Expired
+
+            </button>
+            <button class="nav-link" id="calendarBtn">
+    <span>📅</span>
+    Expiry Calendar
+
+</button>
+<button class="nav-link" id="logoutBtn" type="button">
+    <span>↪️</span>
+    Logout
+</button>
+            <button
+    class="nav-link"
+    id="analyticsBtn"
+>
+
+    <span>📊</span>
+
+    Analytics
+
+</button>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="nav-link"
+                id="settingsBtn"
+            >
+
+                <span>⚙</span>
+
+                Settings
+
+            </button>
+
+
+
+            <div class="user-mini">
+
+                <div class="user-avatar">
+
+                    G
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        User
+                    </strong>
+
+                    <small>
+                        My Account
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================
+             TOP BAR
+        ====================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Good evening 👋
+                </h1>
+
+                <p>
+                    Here's what's happening with your products.
+                </p>
+
+            </div>
+
+
+
+            <div class="top-actions">
+
+    <!-- NOTIFICATION BUTTON -->
+
+    <button
+        class="notification-btn"
+        id="notificationBtn"
+        title="Notifications"
+    >
+
+        🔔
+
+        <!-- Notification Count -->
+
+        <span
+            id="notificationBadge"
+            class="notification-badge"
+            style="display: none;"
+        >
+            0
+        </span>
+
+    </button>
+
+
+    <!-- NOTIFICATION PANEL -->
+
+    <div
+        id="notificationPanel"
+        class="notification-panel"
+        style="display: none;"
+    >
+
+        <div class="notification-header">
+
+            <div>
+
+                <h3>
+                    Notifications
+                </h3>
+
+                <p>
+                    Products that need your attention
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Notifications will appear here -->
+
+        <div
+            id="notificationList"
+            class="notification-list"
+        >
+
+            <div class="notification-empty">
+
+                <div class="notification-empty-icon">
+                    🔔
+                </div>
+
+                <p>
+                    No notifications
+                </p>
+
+                <small>
+                    You're all caught up!
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+        <div class="profile-circle">
+
+        G
+
+    </div>
+
+</div>
+
+</header>
+
+        <!-- =====================
+             STATISTICS
+        ====================== -->
+
+        <section class="stats">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon products-icon">
+
+                    ▣
+
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Total Products
+                    </p>
+
+                    <h2 id="totalProducts">
+
+                        0
+
+                    </h2>
+
+                    <small>
+                        Products tracked
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXPIRING -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon warning-icon">
+
+                    ⚠
+
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Expiring Soon
+                    </p>
+
+                    <h2 id="expiringSoon">
+
+                        0
+
+                    </h2>
+
+                    <small>
+                        Within 7 days
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXPIRED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon expired-icon">
+
+                    !
+
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Expired
+                    </p>
+
+                    <h2 id="expiredProducts">
+
+                        0
+
+                    </h2>
+
+                    <small>
+                        Needs attention
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================
+             DASHBOARD GRID
+        ====================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- USE THESE FIRST -->
+
+            <div class="dashboard-card use-first">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Use These First
+                        </h2>
+
+                        <p>
+                            Products closest to expiry
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="text-btn"
+                        id="viewExpiringBtn"
+                    >
+
+                        View all
+
+                    </button>
+
+                </div>
+
+
+
+                <div
+                    id="useFirstProducts"
+                    class="use-first-list"
+                >
+
+                    <p class="empty-message">
+
+                        No products added yet.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- QUICK ADD -->
+
+            <div class="dashboard-card quick-add">
+
+
+                <div class="quick-add-content">
+
+                    <div class="quick-icon">
+
+                        📦
+
+                    </div>
+
+
+                    <h2>
+                        Add a Product
+                    </h2>
+
+
+                    <p>
+
+                        Keep track of a new product
+                        and never miss its expiry date.
+
+                    </p>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="openAddProduct()"
+                    >
+
+                        + Add Product
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================
+             RECENT PRODUCTS
+        ====================== -->
+
+        <section class="dashboard-card recent-products">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2 id="productsTitle">
+
+                        Recent Products
+
+                    </h2>
+
+
+                    <p id="productsSubtitle">
+
+                        Products stored in your SmartExpiry account
+
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="text-btn"
+                    id="showAllBtn"
+                >
+
+                    Show all
+
+                </button>
+
+            </div>
+
+
+
+            <!-- TABLE HEADER -->
+
+            <div class="table-header">
+
+                <span>
+                    Product
+                </span>
+
+                <span>
+                    Category
+                </span>
+
+                <span>
+                    Expiry Date
+                </span>
+
+                <span>
+                    Status
+                </span>
+
+                <span>
+                    Action
+                </span>
+
+            </div>
+
+            <!-- SEARCH AND CATEGORY FILTER -->
+
+<div class="product-controls">
+
+    <!-- SEARCH PRODUCT -->
+
+    <input 
+        type="text" 
+        id="searchProduct" 
+        placeholder="🔍 Search product..." 
+    > 
+
+
+    <!-- CATEGORY FILTER -->
+
+    <select id="categoryFilter"> 
+
+        <option value="all"> 
+            All Categories 
+        </option> 
+
+        <option value="Food"> 
+            Food 
+        </option> 
+
+        <option value="Medicine"> 
+            Medicine 
+        </option> 
+
+        <option value="Cosmetics"> 
+            Cosmetics 
+        </option> 
+
+        <option value="Household"> 
+            Household 
+        </option> 
+
+        <option value="Other"> 
+            Other 
+        </option> 
+
+    </select> 
+
+
+    <!-- SORT PRODUCTS -->
+
+    <select id="sortProducts">
+
+        <option value="default">
+            Sort Products
+        </option>
+
+        <option value="expiryAsc">
+            Expiry: Nearest First
+        </option>
+
+        <option value="expiryDesc">
+            Expiry: Furthest First
+        </option>
+
+        <option value="newest">
+            Recently Added
+        </option>
+
+    </select>
+
+</div>
+
+            <!-- PRODUCTS -->
+
+            <div
+                id="recentProducts"
+                class="products-list"
+            >
+
+                <p class="empty-message">
+
+                    No products added yet.
+
+                </p>
+
+            </div>
+
+
+        </section>
+
+        <!-- =========================
+     ANALYTICS
+========================= -->
+
+<section
+    id="analyticsSection"
+    class="analytics-section"
+    style="display: none;"
+>
+
+    <div class="analytics-header">
+
+        <div>
+            <h2>📊 Analytics</h2>
+
+            <p>
+                Overview of your SmartExpiry products
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- ANALYTICS SUMMARY -->
+
+    <div class="analytics-stats">
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-icon total">
+                📦
+            </div>
+
+            <div>
+                <p>Total Products</p>
+
+                <h2 id="analyticsTotal">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-icon safe">
+                ✅
+            </div>
+
+            <div>
+                <p>Safe Products</p>
+
+                <h2 id="analyticsSafe">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-icon warning">
+                ⚠️
+            </div>
+
+            <div>
+                <p>Expiring Soon</p>
+
+                <h2 id="analyticsExpiring">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-icon expired">
+                !
+            </div>
+
+            <div>
+                <p>Expired</p>
+
+                <h2 id="analyticsExpired">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHARTS -->
+
+    <div class="analytics-grid">
+
+
+        <!-- EXPIRY STATUS -->
+
+        <div class="analytics-panel">
+
+            <div class="analytics-panel-header">
+
+                <div>
+
+                    <h3>
+                        Expiry Status
+                    </h3>
+
+                    <p>
+                        Product status overview
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-chart">
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Safe</span>
+                        <strong id="safePercentage">
+                            0%
+                        </strong>
+                    </div>
+
+                    <div class="chart-bar">
+
+                        <div
+                            id="safeBar"
+                            class="chart-fill safe-fill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+
+                        <span>Expiring Soon</span>
+
+                        <strong id="expiringPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="chart-bar">
+
+                        <div
+                            id="expiringBar"
+                            class="chart-fill warning-fill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+
+                        <span>Expired</span>
+
+                        <strong id="expiredPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="chart-bar">
+
+                        <div
+                            id="expiredBar"
+                            class="chart-fill expired-fill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="analytics-panel">
+
+            <div class="analytics-panel-header">
+
+                <div>
+
+                    <h3>
+                        Products by Category
+                    </h3>
+
+                    <p>
+                        Distribution of your products
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="categoryChart">
+
+                <p class="analytics-empty">
+                    No products available.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- EXPIRY CALENDAR -->
+<section id="calendarSection" class="calendar-section"
+         style="display: none;">
+
+    <div class="calendar-heading">
+        <div>
+            <h2>📅 Expiry Calendar</h2>
+            <p>Track your products by their expiry dates.</p>
+        </div>
+    </div>
+
+    <div class="calendar-panel">
+
+        <div class="calendar-navigation">
+            <button id="previousMonth">❮</button>
+            <h2 id="calendarMonth">December 2026</h2>
+            <button id="nextMonth">❯</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <div id="calendarDays" class="calendar-days"></div>
+
+        <div class="calendar-legend">
+            <span>🟢 Safe</span>
+            <span>🟠 Expiring Soon</span>
+            <span>🔴 Expired</span>
+        </div>
+
+    </div>
+
+    <div class="calendar-products-panel">
+        <h3 id="selectedDateTitle">Products on selected date</h3>
+        <div id="calendarProducts">
+            <p>Select a date to see products.</p>
+        </div>
+    </div>
+
+</section>
+    </main>
+
+
+
+    <!-- =========================
+         ADD PRODUCT MODAL
+    ========================== -->
+
+    <div
+        id="addProductModal"
+        class="modal"
+    >
+
+
+        <div class="modal-content">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+
+                <div>
+
+                    <h2>
+                        Add New Product
+                    </h2>
+
+
+                    <p>
+                        Track a product before it expires.
+                    </p>
+
+                </div>
+
+
+
+                <button
+                    class="close-btn"
+                    onclick="closeAddProduct()"
+                >
+
+                    ×
+
+                </button>
+
+
+            </div>
+
+
+
+            <div class="scan-box">
+
+    <div class="scan-icon">
+        📷
+    </div>
+
+    <div>
+
+        <h3>Scan Barcode</h3>
+
+        <p>
+            Use your camera to scan a product barcode
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        class="scan-btn"
+        onclick="startBarcodeScanner()"
+    >
+        Scan
+    </button>
+
+</div>
+
+
+<!-- BARCODE SCANNER -->
+
+<div
+    id="barcodeScanner"
+    style="
+        display: none;
+        margin-top: 15px;
+    "
+>
+
+<div
+    id="reader"
+    style="
+        width: 100%;
+        max-width: 500px;
+        margin: auto;
+    "
+></div>
+
+
+    <button
+        type="button"
+        class="cancel-btn"
+        onclick="stopBarcodeScanner()"
+        style="margin-top: 10px;"
+    >
+        Stop Scanner
+    </button>
+
+</div>
+
+
+
+            <div class="or-divider">
+
+                <span>
+                    OR ENTER MANUALLY
+                </span>
+
+            </div>
+
+
+
+            <!-- PRODUCT NAME -->
+
+            <label for="productName">
+
+                Product Name
+
+            </label>
+
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Example: Milk"
+            >
+
+
+
+            <!-- CATEGORY -->
+
+            <label for="category">
+
+                Category
+
+            </label>
+
+
+            <select id="category">
+
+                <option value="">
+
+                    Select Category
+
+                </option>
+
+
+                <option value="Food">
+
+                    Food
+
+                </option>
+
+
+                <option value="Medicine">
+
+                    Medicine
+
+                </option>
+
+
+                <option value="Cosmetics">
+
+                    Cosmetics
+
+                </option>
+
+
+                <option value="Household">
+
+                    Household
+
+                </option>
+
+
+                <option value="Other">
+
+                    Other
+
+                </option>
+
+            </select>
+
+
+
+            <!-- EXPIRY DATE -->
+
+            <label for="expiryDate">
+
+                Expiry Date
+
+            </label>
+
+
+            <input
+                type="date"
+                id="expiryDate"
+            >
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-actions">
+
+
+                <button
+                    class="cancel-btn"
+                    onclick="closeAddProduct()"
+                >
+
+                    Cancel
+
+                </button>
+
+
+
+                <button
+                    class="save-btn"
+                    onclick="addProduct()"
+                >
+
+                    Add Product
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
